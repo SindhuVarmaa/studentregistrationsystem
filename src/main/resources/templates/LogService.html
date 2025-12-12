@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Log Viewer</title>
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table, th, td {
+            border: 1px solid black;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+    </style>
+</head>
+<body>
+<h2>Log Viewer</h2>
+<table>
+    <thead>
+    <tr>
+        <th>Log Number</th>
+        <th>User Name</th>
+        <th>Operation Time</th>
+        <th>Table Name</th>
+        <th>Operation</th>
+        <th>Tuple Key Value</th>
+    </tr>
+    </thead>
+    <tbody id="logTableBody">
+    <!-- Logs will be displayed here -->
+    </tbody>
+</table>
+
+<script>
+    // Function to fetch logs from the server and display them in the table
+    function fetchLogs() {
+        fetch('/logs')
+            .then(response => response.json())
+            .then(logs => {
+                const logTableBody = document.getElementById('logTableBody');
+                logTableBody.innerHTML = ''; // Clear existing table rows
+
+                logs.forEach(log => {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${log.logNumber}</td>
+                        <td>${log.userName}</td>
+                        <td>${log.operationTime}</td>
+                        <td>${log.tableName}</td>
+                        <td>${log.operation}</td>
+                        <td>${log.tupleKeyValue}</td>
+                    `;
+                    logTableBody.appendChild(row);
+                });
+            })
+            .catch(error => console.error('Error fetching logs:', error));
+    }
+
+    // Call the fetchLogs function when the page loads
+    window.onload = fetchLogs;
+</script>
+</body>
+</html>

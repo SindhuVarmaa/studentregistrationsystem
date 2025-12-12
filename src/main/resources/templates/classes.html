@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Class List</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" integrity="sha384-T3c6CoIi6uLrA9TneNEoa7RxnatzjcDSCmG1MXxSR1GAsXEV/Dwwykc2MPK8M2HN" crossorigin="anonymous">
+    <style>
+        body {
+            background-color: #f8f9fa;
+            font-family: Arial, sans-serif;
+        }
+        .container {
+            margin-top: 50px;
+        }
+        h1 {
+            color: #343a40;
+        }
+        table {
+            background-color: #fff;
+            border-collapse: collapse;
+            width: 100%;
+            box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.1);
+        }
+        th, td {
+            padding: 12px;
+            text-align: left;
+        }
+        th {
+            background-color: #343a40;
+            color: #fff;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        tr:hover {
+            background-color: #e9ecef;
+        }
+    </style>
+</head>
+<body>
+<div align="center">
+    <h1>Class List</h1>
+    <div class="container">
+        <table class="table mx-2 px-4 table-responsive-md" border="1">
+            <thead>
+            <tr>
+                <th>Class ID</th>
+                <th>Department Code</th>
+                <th>Course Number</th>
+                <th>Section Number</th>
+                <th>Year</th>
+                <th>Semester</th>
+                <th>Class Size</th>
+                <th>Room</th>
+            </tr>
+            </thead>
+            <tbody>
+            <!-- Iterate over classesList and display each class -->
+            <tr th:each="class : ${classList}">
+                <td th:text="${class.classId}"></td>
+                <td th:text="${class.deptCode}"></td>
+                <td th:text="${class.courseNum}"></td>
+                <td th:text="${class.sectNum}"></td>
+                <td th:text="${class.year}"></td>
+                <td th:text="${class.semester}"></td>
+                <td th:text="${class.classSize}"></td>
+                <td th:text="${class.room}"></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+</div>
+</body>
+</html>
